@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.jeff.explodeondie.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "MakePlayerGoBoomMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

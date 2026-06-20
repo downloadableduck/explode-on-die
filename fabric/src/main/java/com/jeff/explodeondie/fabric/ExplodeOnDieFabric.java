@@ -1,0 +1,97 @@
+package com.jeff.explodeondie.fabric;
+
+import com.jeff.explodeondie.*;
+import net.fabricmc.api.ModInitializer;
+
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
+
+import static com.jeff.explodeondie.ExplodeOnDie.MOD_ID;
+
+public final class ExplodeOnDieFabric implements ModInitializer {
+
+    private static final ResourceKey<@NotNull EntityType<?>> RIGHT_ARM_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "right_arm"));
+    public static final EntityType<@NotNull RightArm> RIGHT_ARM = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MOD_ID, "right_arm"),
+            EntityType.Builder.of((EntityType<RightArm> type, Level level) -> new RightArm(type, level), MobCategory.AMBIENT)
+                    .noSummon()
+                    .sized(0.35f, 0.8f)
+                    .eyeHeight(0.6f)
+                    .build(RIGHT_ARM_KEY)
+    );
+
+    private static final ResourceKey<@NotNull EntityType<?>> LEFT_ARM_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "left_arm"));
+    public static final EntityType<@NotNull LeftArm> LEFT_ARM = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MOD_ID, "left_arm"),
+            EntityType.Builder.of((EntityType<LeftArm> type, Level level) -> new LeftArm(type, level), MobCategory.AMBIENT)
+                    .noSummon()
+                    .sized(0.35f, 0.8f)
+                    .eyeHeight(0.6f)
+                    .build(LEFT_ARM_KEY)
+    );
+
+    private static final ResourceKey<@NotNull EntityType<?>> RIGHT_LEG_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "right_leg"));
+    public static final EntityType<@NotNull RightLeg> RIGHT_LEG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MOD_ID, "right_leg"),
+            EntityType.Builder.of((EntityType<RightLeg> type, Level level) -> new RightLeg(type, level), MobCategory.AMBIENT)
+                    .noSummon()
+                    .sized(0.35f, 0.8f)
+                    .eyeHeight(0.6f)
+                    .build(RIGHT_LEG_KEY)
+    );
+
+    private static final ResourceKey<@NotNull EntityType<?>> LEFT_LEG_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "left_leg"));
+    public static final EntityType<@NotNull LeftLeg> LEFT_LEG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MOD_ID, "left_leg"),
+            EntityType.Builder.of((EntityType<LeftLeg> type, Level level) -> new LeftLeg(type, level), MobCategory.AMBIENT)
+                    .noSummon()
+                    .sized(0.35f, 0.8f)
+                    .eyeHeight(0.6f)
+                    .build(LEFT_LEG_KEY)
+    );
+
+    private static final ResourceKey<@NotNull EntityType<?>> HEAD_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "head"));
+    public static final EntityType<@NotNull Head> HEAD = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MOD_ID, "head"),
+            EntityType.Builder.of((EntityType<Head> type, Level level) -> new Head(type, level), MobCategory.AMBIENT)
+                    .noSummon()
+                    .sized(0.5f, 0.5f)
+                    .eyeHeight(0.5f)
+                    .build(HEAD_KEY)
+    );
+
+
+
+    @Override
+    public void onInitialize() {
+        FabricDefaultAttributeRegistry.register(RIGHT_ARM, RightArm.createLivingAttributes().build());
+        FabricDefaultAttributeRegistry.register(LEFT_ARM, LeftArm.createLivingAttributes().build());
+        FabricDefaultAttributeRegistry.register(RIGHT_LEG, RightLeg.createLivingAttributes().build());
+        FabricDefaultAttributeRegistry.register(LEFT_LEG, LeftLeg.createLivingAttributes().build());
+        FabricDefaultAttributeRegistry.register(HEAD, Head.createLivingAttributes().build());
+        // This code runs as soon as Minecraft is in a mod-load-ready state.
+        // However, some things (like resources) may still be uninitialized.
+        // Proceed with mild caution.
+
+        // Run our common setup.
+        ExplodeOnDie.init();
+    }
+}
