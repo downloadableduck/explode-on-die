@@ -37,7 +37,6 @@ public abstract class MakePlayerGoBoomMixin {
             level.explode(player, player.getX(), player.getY(), player.getZ(), 15F, Level.ExplosionInteraction.MOB);
             level.addParticle(ParticleTypes.LARGE_SMOKE, player.getZ(), player.getY(), player.getZ(), 1, 5, 5);
 
-            Minecraft.getInstance().execute(() -> {
                 RightArm rightArm = new RightArm(ExplodeOnDieFabric.RIGHT_ARM, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
                 LeftArm leftArm = new LeftArm(ExplodeOnDieFabric.LEFT_ARM, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
                 RightLeg rightLeg = new RightLeg(ExplodeOnDieFabric.RIGHT_LEG, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
@@ -49,7 +48,6 @@ public abstract class MakePlayerGoBoomMixin {
                 level.addEntity(rightLeg);
                 level.addEntity(leftLeg);
                 level.addEntity(head);
-            });
         }
 
         if (ticksPassed % 20 == 0) {
