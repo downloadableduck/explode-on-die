@@ -55,9 +55,5 @@ public class Head extends PlayerBodyPart {
         double z = movement.z * drag;
 
         this.setDeltaMovement(x, y, z);
-
-        if (this.onGround()) {
-            this.discard();
-        }
     }
 }

@@ -50,9 +50,5 @@ public class LeftLeg extends PlayerBodyPart {
         double newZ = movement.z * drag;
 
         this.setDeltaMovement(newX, newY, newZ);
-
-        if (this.onGround()) {
-            this.discard();
-        }
     }
 }
