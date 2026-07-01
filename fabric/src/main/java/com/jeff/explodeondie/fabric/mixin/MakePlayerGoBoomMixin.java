@@ -34,20 +34,20 @@ public abstract class MakePlayerGoBoomMixin {
 
             hasSpawnedEntities = true;
 
-            level.explode(player, player.getX(), player.getY(), player.getZ(), 15F, Level.ExplosionInteraction.MOB);
-            level.addParticle(ParticleTypes.LARGE_SMOKE, player.getZ(), player.getY(), player.getZ(), 1, 5, 5);
+            //level.explode(player, player, player.position().getX(), player, player.position().getY(), player, player.position().getZ(), 15F, Level.ExplosionInteraction.MOB);
+            //level.addParticle(ParticleTypes.LARGE_SMOKE, player, player.position().getZ(), player, player.position().getY(), player, player.position().getZ(), 1, 5, 5);
 
-                RightArm rightArm = new RightArm(ExplodeOnDieFabric.RIGHT_ARM, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                LeftArm leftArm = new LeftArm(ExplodeOnDieFabric.LEFT_ARM, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                RightLeg rightLeg = new RightLeg(ExplodeOnDieFabric.RIGHT_LEG, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                LeftLeg leftLeg = new LeftLeg(ExplodeOnDieFabric.LEFT_LEG, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                Head head = new Head(ExplodeOnDieFabric.HEAD, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
+            RightArm rightArm = new RightArm(ExplodeOnDieFabric.RIGHT_ARM, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            LeftArm leftArm = new LeftArm(ExplodeOnDieFabric.LEFT_ARM, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            RightLeg rightLeg = new RightLeg(ExplodeOnDieFabric.RIGHT_LEG, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            LeftLeg leftLeg = new LeftLeg(ExplodeOnDieFabric.LEFT_LEG, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            Head head = new Head(ExplodeOnDieFabric.HEAD, level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
 
-                level.addEntity(rightArm);
-                level.addEntity(leftArm);
-                level.addEntity(rightLeg);
-                level.addEntity(leftLeg);
-                level.addEntity(head);
+            level.addEntity(rightArm);
+            level.addEntity(leftArm);
+            level.addEntity(rightLeg);
+            level.addEntity(leftLeg);
+            level.addEntity(head);
         }
 
         if (ticksPassed % 20 == 0) {

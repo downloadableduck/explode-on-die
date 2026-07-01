@@ -14,11 +14,11 @@ public class RightLeg extends PlayerBodyPart {
         super(type, level);
     }
 
-    public RightLeg(EntityType<? extends LivingEntity> type, Level level, PlayerSkin skin, Player player) {
+    public RightLeg(EntityType<? extends LivingEntity> type, Level level, PlayerSkin skin, Player player, Vec3 vec3) {
         super(type, level, skin, player);
-        Vec3 vec3 = player.position();
         this.setPos(vec3.x - (0.1 / 16), vec3.y, vec3.z - 0.125);
-        this.setId(2147483642);
+        //this.setId(2147483642);
+        this.setId((int) (Math.random() * 2147483646));
     }
 
     @Override

@@ -1,9 +1,15 @@
 package com.jeff.explodeondie.fabric;
 
 import com.jeff.explodeondie.*;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -11,7 +17,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.PlayerSkin;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import static com.jeff.explodeondie.ExplodeOnDie.MOD_ID;
@@ -88,10 +98,23 @@ public final class ExplodeOnDieFabric implements ModInitializer {
         FabricDefaultAttributeRegistry.register(LEFT_LEG, LeftLeg.createLivingAttributes().build());
         FabricDefaultAttributeRegistry.register(HEAD, Head.createLivingAttributes().build());
         // This code runs as soon as Minecraft is in a mod-load-ready state.
-        // However, some things (like resources) may still be uninitialized.
-        // Proceed with mild caution.
 
-        // Run our common setup.
-        ExplodeOnDie.init();
+        ClientCommandRegistrationCallback.EVENT.register(((commandDispatcher, commandBuildContext) -> commandDispatcher.register(LiteralArgumentBuilder.<FabricClientCommandSource>literal("test-explodeondie").executes((_) -> {
+            Vec3 pos = Minecraft.getInstance().player.position();
+            ClientLevel level = Minecraft.getInstance().level;
+            Player player = Minecraft.getInstance().player;
+            PlayerSkin skinLookup = Minecraft.getInstance().playerSkinRenderCache()
+                    .createLookup(ResolvableProfile.createUnresolved(player.getGameProfile().name()))
+                    .get().playerSkin();
+
+            // Your custom limb entities
+            level.addEntity(new RightArm(ExplodeOnDieFabric.RIGHT_ARM, level, skinLookup, player, pos));
+            level.addEntity(new LeftArm(ExplodeOnDieFabric.LEFT_ARM, level, skinLookup, player, pos));
+            level.addEntity(new RightLeg(ExplodeOnDieFabric.RIGHT_LEG, level, skinLookup, player, pos));
+            level.addEntity(new LeftLeg(ExplodeOnDieFabric.LEFT_LEG, level, skinLookup, player, pos));
+            level.addEntity(new Head(ExplodeOnDieFabric.HEAD, level, skinLookup, player, pos));
+            return 1;
+        }))));
+        // However, some things (like resources) may still be uninitialized
     }
 }

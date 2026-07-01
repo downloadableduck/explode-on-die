@@ -2,12 +2,18 @@ package com.jeff.explodeondie;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.server.level.ServerEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public abstract class PlayerBodyPart extends LivingEntity {
 
@@ -68,6 +74,30 @@ public abstract class PlayerBodyPart extends LivingEntity {
         if (this.hasBeenOnGroundFor >= 30) {
             this.discard();
             this.hasBeenOnGroundFor = 0;
+        }
+    }
+
+    /**
+     * Custom method required for making the mob work on servers.
+     * <p> Calls: It's super method, if the level is not client-sided.
+     */
+    @Override
+    public void onSyncedDataUpdated(@NotNull EntityDataAccessor<?> key) {
+        if (!this.level().isClientSide()) {
+            super.onSyncedDataUpdated(key);
+        }
+    }
+
+    /**
+     * IMPORTANT: Allows the entity to exist on servers, if only in the {@code ClientLevel}.
+     * Never, under any circumstances, remove this method.
+     */
+    @Override
+    public @NotNull Packet<@NotNull ClientGamePacketListener> getAddEntityPacket(@NotNull ServerEntity serverEntity) {
+        if (this.level().isClientSide()) {
+            return new ClientboundAddEntityPacket(this, serverEntity);
+        } else {
+            return super.getAddEntityPacket(serverEntity);
         }
     }
 }

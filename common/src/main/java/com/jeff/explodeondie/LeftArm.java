@@ -14,11 +14,11 @@ public class LeftArm extends PlayerBodyPart{
         super(type, level);
     }
 
-    public LeftArm(EntityType<? extends LivingEntity> type, Level level, PlayerSkin skin, Player player) {
+    public LeftArm(EntityType<? extends LivingEntity> type, Level level, PlayerSkin skin, Player player, Vec3 vec3) {
         super(type, level, skin, player);
-        Vec3 vec3 = player.position();
         this.setPos(vec3.x - 0.5, vec3.y + 0.75, vec3.z - 0.125);
-        this.setId(2147483645);
+        //this.setId(2147483645);
+        this.setId((int) (Math.random() * 2147483646));
     }
 
     @Override
