@@ -18,7 +18,7 @@ public class LeftLeg extends PlayerBodyPart {
         super(type, level, skin, player);
         this.setPos(vec3.x - 0.24375, vec3.y, vec3.z - 0.125);
         //this.setId(2147483644);
-        this.setId((int) (Math.random()* 2147483646));
+        this.setId(player.getUUID().hashCode() + 3);
     }
 
     @Override

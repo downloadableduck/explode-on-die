@@ -17,9 +17,9 @@ public class RightArm extends PlayerBodyPart {
 
     public RightArm(EntityType<? extends LivingEntity> type, Level level, PlayerSkin skin, Player player, Vec3 vec3) {
         super(type, level, skin, player);
-        this.setPos(vec3.x + 0.25,vec3.y + 0.75,vec3.z - 0.125);
+        this.setPos(vec3.x + 0.25, vec3.y + 0.75, vec3.z - 0.125);
         //this.setId(2147483643);
-        this.setId((int) (Math.random() * 2147483646));
+        this.setId(player.getUUID().hashCode() + 4);
     }
 
     @Override

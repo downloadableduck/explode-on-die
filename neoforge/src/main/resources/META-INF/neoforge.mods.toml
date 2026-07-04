@@ -7,9 +7,9 @@ license = "Insert License Here"
 modId = "explode_on_die"
 version = "${version}"
 displayName = "ExplodeOnDie"
-authors = "Me!"
+authors = "downloadableduck"
 description = '''
-This is an example description! Tell everyone what your mod is about!
+explode on die!!!!
 '''
 #logoFile = ""
 

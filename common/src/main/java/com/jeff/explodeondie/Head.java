@@ -9,8 +9,6 @@ import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.UUID;
-
 public class Head extends PlayerBodyPart {
 
     private boolean hasLaunched = false;
@@ -25,7 +23,7 @@ public class Head extends PlayerBodyPart {
         Vec3 deltaMovement = player.getDeltaMovement();
         this.setDeltaMovement(deltaMovement.x + 1, deltaMovement.y + 1, deltaMovement.z + 1);
         //this.setId(2147483646);
-        this.setId((int) (Math.random() * 2147483646));
+        this.setId(player.getUUID().hashCode() + 1);
     }
 
     @Override

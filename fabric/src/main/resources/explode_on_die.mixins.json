@@ -4,11 +4,13 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "client": [
+    "ClientLevelMixin",
+    "NoHitboxMixin",
+    "MakePlayerGoBoomMixin",
+    "MakePlayerGoBoomOnHypixelMixin",
+    "STFUEntityIDMixin"
   ],
   "mixins": [
-    "MakePlayerGoBoomOnHypixelMixin",
-    "MakePlayerGoBoomMixin",
-    "STFUEntityIDMixin"
   ],
   "injectors": {
     "defaultRequire": 1

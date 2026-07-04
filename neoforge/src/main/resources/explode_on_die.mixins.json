@@ -5,7 +5,12 @@
   "minVersion": "0.8",
   "client": [
   ],
-  "mixins": [    "MakePlayerGoBoomMixin"
+  "mixins": [
+    "ClientLevelMixin",
+    "NoHitboxMixin",
+    "MakePlayerGoBoomMixin",
+    "MakePlayerGoBoomOnHypixelMixin",
+    "STFUEntityIDMixin"
   ],
   "injectors": {
     "defaultRequire": 1

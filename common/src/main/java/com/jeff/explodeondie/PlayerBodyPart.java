@@ -1,7 +1,6 @@
 package com.jeff.explodeondie;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -17,10 +16,10 @@ import org.jetbrains.annotations.NotNull;
 
 public abstract class PlayerBodyPart extends LivingEntity {
 
-    private PlayerSkin skin = Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved("downloadableduck")).get().playerSkin();
     Player player;
     boolean hasLaunched = false;
     int hasBeenOnGroundFor = 0;
+    private PlayerSkin skin = Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved("downloadableduck")).get().playerSkin();
 
     public PlayerBodyPart(EntityType<? extends LivingEntity> type, Level level) {
         super(type, level);
@@ -28,7 +27,6 @@ public abstract class PlayerBodyPart extends LivingEntity {
 
     public PlayerBodyPart(EntityType<? extends LivingEntity> type, Level level, PlayerSkin skin, Player player) {
         this(type, level);
-        this.skin = skin;
         this.setXRot(player.getXRot());
         this.setYRot(player.getYRot());
         this.setYHeadRot(player.getYHeadRot());
@@ -41,13 +39,19 @@ public abstract class PlayerBodyPart extends LivingEntity {
         this.setCustomName(null);
     }
 
-    /**must be set when the mob is created*/
-    public void setPlayerSkin(PlayerSkin skin) {
-        this.skin = skin;
+    public Player getPlayer() {
+        return this.player;
     }
 
     public PlayerSkin getPlayerSkin() {
         return this.skin;
+    }
+
+    /**
+     * must be set when the mob is created
+     */
+    public void setPlayerSkin(PlayerSkin skin) {
+        this.skin = skin;
     }
 
     @Override

@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class LeftArm extends PlayerBodyPart{
+public class LeftArm extends PlayerBodyPart {
     public LeftArm(EntityType<? extends LivingEntity> type, Level level) {
         super(type, level);
     }
@@ -18,7 +18,7 @@ public class LeftArm extends PlayerBodyPart{
         super(type, level, skin, player);
         this.setPos(vec3.x - 0.5, vec3.y + 0.75, vec3.z - 0.125);
         //this.setId(2147483645);
-        this.setId((int) (Math.random() * 2147483646));
+        this.setId(player.getUUID().hashCode() + 2);
     }
 
     @Override

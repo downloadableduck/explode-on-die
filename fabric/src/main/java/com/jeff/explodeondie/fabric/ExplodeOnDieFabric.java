@@ -13,6 +13,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -97,24 +98,5 @@ public final class ExplodeOnDieFabric implements ModInitializer {
         FabricDefaultAttributeRegistry.register(RIGHT_LEG, RightLeg.createLivingAttributes().build());
         FabricDefaultAttributeRegistry.register(LEFT_LEG, LeftLeg.createLivingAttributes().build());
         FabricDefaultAttributeRegistry.register(HEAD, Head.createLivingAttributes().build());
-        // This code runs as soon as Minecraft is in a mod-load-ready state.
-
-        ClientCommandRegistrationCallback.EVENT.register(((commandDispatcher, commandBuildContext) -> commandDispatcher.register(LiteralArgumentBuilder.<FabricClientCommandSource>literal("test-explodeondie").executes((_) -> {
-            Vec3 pos = Minecraft.getInstance().player.position();
-            ClientLevel level = Minecraft.getInstance().level;
-            Player player = Minecraft.getInstance().player;
-            PlayerSkin skinLookup = Minecraft.getInstance().playerSkinRenderCache()
-                    .createLookup(ResolvableProfile.createUnresolved(player.getGameProfile().name()))
-                    .get().playerSkin();
-
-            // Your custom limb entities
-            level.addEntity(new RightArm(ExplodeOnDieFabric.RIGHT_ARM, level, skinLookup, player, pos));
-            level.addEntity(new LeftArm(ExplodeOnDieFabric.LEFT_ARM, level, skinLookup, player, pos));
-            level.addEntity(new RightLeg(ExplodeOnDieFabric.RIGHT_LEG, level, skinLookup, player, pos));
-            level.addEntity(new LeftLeg(ExplodeOnDieFabric.LEFT_LEG, level, skinLookup, player, pos));
-            level.addEntity(new Head(ExplodeOnDieFabric.HEAD, level, skinLookup, player, pos));
-            return 1;
-        }))));
-        // However, some things (like resources) may still be uninitialized
     }
 }

@@ -4,10 +4,8 @@ import com.jeff.explodeondie.*;
 import com.jeff.explodeondie.neoforge.ExplodeOnDieNeoforge;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.ResolvableProfile;
-import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -34,20 +32,20 @@ public abstract class MakePlayerGoBoomMixin {
 
             hasSpawnedEntities = true;
 
-            level.explode(player, player.getX(), player.getY(), player.getZ(), 15F, Level.ExplosionInteraction.MOB);
-            level.addParticle(ParticleTypes.LARGE_SMOKE, player.getZ(), player.getY(), player.getZ(), 1, 5, 5);
+            //level.explode(player, player, player.position().getX(), player, player.position().getY(), player, player.position().getZ(), 15F, Level.ExplosionInteraction.MOB);
+            //level.addParticle(ParticleTypes.LARGE_SMOKE, player, player.position().getZ(), player, player.position().getY(), player, player.position().getZ(), 1, 5, 5);
 
-                RightArm rightArm = new RightArm(ExplodeOnDieNeoforge.RIGHT_ARM.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                LeftArm leftArm = new LeftArm(ExplodeOnDieNeoforge.LEFT_ARM.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                RightLeg rightLeg = new RightLeg(ExplodeOnDieNeoforge.RIGHT_LEG.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                LeftLeg leftLeg = new LeftLeg(ExplodeOnDieNeoforge.LEFT_LEG.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
-                Head head = new Head(ExplodeOnDieNeoforge.HEAD.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player);
+            RightArm rightArm = new RightArm(ExplodeOnDieNeoforge.RIGHT_ARM.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            LeftArm leftArm = new LeftArm(ExplodeOnDieNeoforge.LEFT_ARM.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            RightLeg rightLeg = new RightLeg(ExplodeOnDieNeoforge.RIGHT_LEG.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            LeftLeg leftLeg = new LeftLeg(ExplodeOnDieNeoforge.LEFT_LEG.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
+            Head head = new Head(ExplodeOnDieNeoforge.HEAD.get(), level, Minecraft.getInstance().playerSkinRenderCache().createLookup(ResolvableProfile.createUnresolved(((Player) (Object) this).getPlainTextName())).get().playerSkin(), player, player.position());
 
-                level.addEntity(rightArm);
-                level.addEntity(leftArm);
-                level.addEntity(rightLeg);
-                level.addEntity(leftLeg);
-                level.addEntity(head);
+            level.addEntity(rightArm);
+            level.addEntity(leftArm);
+            level.addEntity(rightLeg);
+            level.addEntity(leftLeg);
+            level.addEntity(head);
         }
 
         if (ticksPassed % 20 == 0) {
