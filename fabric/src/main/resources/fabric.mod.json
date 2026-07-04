@@ -3,17 +3,18 @@
   "id": "explode_on_die",
   "version": "${version}",
   "name": "ExplodeOnDie",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "explode on die!!!!",
   "authors": [
-    "Me!"
+    "downloadableduck"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "homepage": "https://modrinth.com/mod/explodeondie",
+    "sources": "https://github.com/downloadableduck/explode-on-die",
+    "issues": "https://github.com/downloadableduck/explode-on-die/issues"
   },
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": "assets/explode_on_die/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "main": [
       "com.jeff.explodeondie.fabric.ExplodeOnDieFabric"
@@ -31,7 +32,11 @@
     "java": ">=21",
     "fabric-api": "*"
   },
-  "suggests": {
-    "another-mod": "*"
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.modrinth": "https://modrinth.com/mod/explodeondie"
+      }
+    }
   }
 }

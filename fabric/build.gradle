@@ -31,6 +31,8 @@ dependencies {
     // Fabric API. This is technically optional, but you probably want it anyway.
     implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
 
+    runtimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+
     include project(':common')
 
     common(project(path: ':common')) { transitive = false }
@@ -50,3 +52,9 @@ shadowJar {
     archiveClassifier.set('')
 }
 tasks.build.dependsOn shadowJar
+
+tasks.named('jar') {
+    archiveBaseName = project.archives_name + "-fabric"
+    archiveVersion = project.mod_version
+    archiveClassifier = project.minecraft_version
+}

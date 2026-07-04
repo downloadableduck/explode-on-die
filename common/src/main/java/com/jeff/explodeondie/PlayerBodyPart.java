@@ -27,6 +27,7 @@ public abstract class PlayerBodyPart extends LivingEntity {
 
     public PlayerBodyPart(EntityType<? extends LivingEntity> type, Level level, PlayerSkin skin, Player player) {
         this(type, level);
+        this.skin = skin;
         this.setXRot(player.getXRot());
         this.setYRot(player.getYRot());
         this.setYHeadRot(player.getYHeadRot());

@@ -46,6 +46,12 @@ processResources {
     }
 }
 
+tasks.named('jar') {
+    archiveBaseName = project.archives_name + "-neoforge"
+    archiveVersion = project.mod_version
+    archiveClassifier = project.minecraft_version
+}
+
 shadowJar {
     configurations = [project.configurations.shadowBundle]
     archiveClassifier.set('')
