@@ -54,6 +54,6 @@ tasks.named('jar') {
 
 shadowJar {
     configurations = [project.configurations.shadowBundle]
-    archiveClassifier.set('')
+    archiveClassifier.set(project.minecraft_version)
 }
 tasks.build.dependsOn shadowJar
