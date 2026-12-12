@@ -3,10 +3,13 @@ package com.jeff.explodeondie.neoforge.client;
 import com.jeff.explodeondie.ExplodeOnDie;
 import com.jeff.explodeondie.neoforge.ExplodeOnDieNeoforge;
 import com.jeff.explodeondie.rendering.*;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(value=ExplodeOnDie.MOD_ID, dist = Dist.CLIENT)
 public class ExplodeOnDieNeoforgeClient {
@@ -23,11 +26,13 @@ public class ExplodeOnDieNeoforgeClient {
         event.registerLayerDefinition(HeadRenderer.HEAD_LOCATION, HeadModel::createBodyLayer);
     }
 
-    void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ExplodeOnDieNeoforge.RIGHT_ARM.get(), RightArmRenderer::new);
-        event.registerEntityRenderer(ExplodeOnDieNeoforge.LEFT_ARM.get(), LeftArmRenderer::new);
-        event.registerEntityRenderer(ExplodeOnDieNeoforge.RIGHT_LEG.get(), RightLegRenderer::new);
-        event.registerEntityRenderer(ExplodeOnDieNeoforge.LEFT_LEG.get(), LeftLegRenderer::new);
-        event.registerEntityRenderer(ExplodeOnDieNeoforge.HEAD.get(), HeadRenderer::new);
+    void registerRenderers(RegisterEvent event) {
+        if (event.getRegistry().equals(BuiltInClientRegistries.ENTITY_RENDERER)) {
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ExplodeOnDieNeoforge.RIGHT_ARM.get(), RightArmRenderer::new);
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ExplodeOnDieNeoforge.LEFT_ARM.get(), LeftArmRenderer::new);
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ExplodeOnDieNeoforge.RIGHT_LEG.get(), RightLegRenderer::new);
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ExplodeOnDieNeoforge.LEFT_LEG.get(), LeftLegRenderer::new);
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ExplodeOnDieNeoforge.HEAD.get(), HeadRenderer::new);
+        }
     }
 }

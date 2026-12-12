@@ -35,7 +35,6 @@ public abstract class PlayerBodyPart extends LivingEntity {
         this.yRotO = player.getYRot();
         this.xRotO = player.getXRot();
         this.player = player;
-        this.hurtMarked = true;
         this.setCustomNameVisible(false);
         this.setCustomName(null);
     }
